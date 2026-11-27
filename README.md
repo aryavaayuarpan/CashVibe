@@ -1,5 +1,6 @@
 # CashVibe
-
+DEPLOYED LINK - https://cashvibe-ckpv.onrender.com
+LOGIN CREDENTIAL- Not needed, you can create an account for credentials.
 TEAM MEMBER - ARPAN YADAV(2400320100273)[CSE 15] ; ARUN KUMAR RAIDAS (2400320100282) [CSE15];
 
 **Student money, in sync.** A Docker-ready Streamlit expense tracker with personal records, monthly budgets, shared group expenses, settlements, financial insights, and SpendGenie.
