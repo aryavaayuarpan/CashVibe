@@ -29,10 +29,11 @@ from cashvibe.agent import Agent
 from cashvibe.personal_spendings import render_personal_spendings
 from cashvibe.ui import (CATEGORIES, CURRENCY, SYMBOL, PALETTE, today, money, to_cents, equal_split,
                         percentage_split, ledger, totals, month_label, days_in_month, metric,
-                        section, empty, category_chart, chart_style, transaction_frame, export_csv, debt_plan, inject_style)
+                        section, empty, category_chart, chart_style, transaction_frame, export_csv, debt_plan, inject_style, site_header, site_footer)
 
 st.set_page_config(page_title="CashVibe · Your money, in rhythm", page_icon="💸", layout="wide", initial_sidebar_state="auto")
 inject_style()
+site_header()
 
 
 @st.cache_resource
@@ -56,6 +57,7 @@ except Exception as exc:
     section("CASHVIBE", "Let's connect your database", "CashVibe needs durable storage to keep every participant in sync.")
     error_message(exc)
     st.info("For hosted deployment, set DATABASE_URL in your hosting dashboard. For local Docker use, keep the data volume mounted. See README.md for the setup steps.")
+    site_footer()
     st.stop()
 
 
@@ -153,9 +155,11 @@ def authentication():
 
 if "user" not in st.session_state:
     authentication()
+    site_footer()
     st.stop()
 
 if show_recovery():
+    site_footer()
     st.stop()
 
 user = st.session_state["user"]
@@ -746,3 +750,6 @@ try:
         PAGES[page](month)
 except (ValueError, PermissionError, SQLAlchemyError) as exc:
     error_message(exc)
+
+
+site_footer()

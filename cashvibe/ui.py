@@ -142,6 +142,19 @@ def debt_plan(balances: list[dict]) -> list[dict]:
     return plan
 
 
+def site_header():
+    st.markdown('<header class="cv-site-header" aria-label="Institution"><span class="cv-institution-mark" aria-hidden="true">↗</span><span>ABESEC Ghaziabad</span></header>', unsafe_allow_html=True)
+
+
+def site_footer():
+    st.markdown('''<footer class="cv-site-footer" aria-label="Development team">
+    <p class="cv-team-credit">Developed &amp; Maintained By: <strong>Arpan Yadav</strong> <span class="cv-credit-separator" aria-hidden="true">·</span> <strong>Arun kumar Raidas</strong></p>
+    <p>Branch: CSE <span aria-hidden="true">·</span> Section: CSE15</p>
+    <p class="cv-team-label">Full Stack Development Team</p>
+    <p class="cv-copyright">© 2026 ABESEC Ghaziabad. All Rights Reserved.</p>
+    </footer>''', unsafe_allow_html=True)
+
+
 def inject_style():
     st.markdown('''<style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
@@ -181,6 +194,14 @@ def inject_style():
     .stButton>button[kind="primary"],.stFormSubmitButton>button[kind="primary"] {color:#07271e;background:#48e3b1;border:0;}
     [data-testid="stTabs"] button {font-size:.9rem;}.stCaption {color:#8fa5b0;}
     .stChatMessage {border:1px solid #27404a;background:#10222b;border-radius:15px;}
-    footer {visibility:hidden;}#MainMenu {visibility:hidden;}[data-testid="stAppDeployButton"] {display:none;}
+    .cv-site-header {display:flex;align-items:center;gap:10px;padding:0 0 18px;margin-bottom:26px;border-bottom:1px solid #2b3b43;color:#d9e9e3;font-size:.85rem;font-weight:600;letter-spacing:.03em;}
+    .cv-institution-mark {color:#54e4b4;font-size:1.2rem;}
+    .cv-site-footer {visibility:visible!important;margin-top:44px;padding:25px 0 4px;border-top:1px solid #2b3b43;text-align:center;color:#95aab5;overflow-wrap:anywhere;}
+    .cv-site-footer p {margin:5px 0;font-size:.78rem;line-height:1.7;}
+    .cv-site-footer strong {color:#d9e9e3;font-weight:500;}
+    .cv-credit-separator {margin:0 7px;color:#54e4b4;}
+    .cv-site-footer .cv-team-label {color:#70d9b8;font-size:.72rem;letter-spacing:.05em;}
+    .cv-site-footer .cv-copyright {margin-top:13px;font-size:.7rem;color:#8fa5b0;}
+    footer:not(.cv-site-footer) {visibility:hidden;}#MainMenu {visibility:hidden;}[data-testid="stAppDeployButton"] {display:none;}
     @media(max-width:750px){.block-container{padding:1.2rem 1rem 3rem}.cv-hero{padding:10px 0}.cv-hero h1{font-size:2.7rem!important}h1{font-size:2rem!important}.cv-metric{padding:18px 16px;min-height:130px}.cv-metric-value{font-size:1.5rem}}
     </style>''', unsafe_allow_html=True)
